@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rewind: clip your gameplay</title>
+<meta name="description" content="Rewind is a free clipping tool. Download it and save your best moments.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0d1b33;--dusk:#33507d;--snow:#eef6ff;--ice:#9fd8f5;--muted:#c3d4ec;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:var(--night);color:var(--snow);font:400 1.05rem/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:hidden}
+.sky{position:relative;text-align:center;padding:1.5rem 1.5rem 15rem;background:linear-gradient(var(--night) 35%,var(--dusk))}
+.brand{font-weight:800;font-size:1.3rem;color:var(--ice)}
+h1{font:700 clamp(2.5rem,7vw,4.8rem)/1.08 Fraunces,Georgia,serif;max-width:14ch;margin:4rem auto 1rem}
+p{color:var(--muted);max-width:52ch;margin:auto}
+.btn{display:inline-block;margin:2rem 0 .6rem;padding:.9rem 2.2rem;background:var(--ice);color:var(--night);font-weight:800;border-radius:999px;text-decoration:none;box-shadow:0 0 2.5rem #9fd8f566}
+.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;box-shadow:none}
+.btn:focus-visible{outline:3px solid var(--snow);outline-offset:4px}
+.hills{position:absolute;left:0;bottom:-1px;width:100%;height:13rem}
+.land{background:var(--snow);color:var(--night);padding:2rem 1.5rem 3rem}
+ul{list-style:none;padding:0;max-width:58rem;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2rem}
+li strong{display:block;font:700 1.35rem Fraunces,Georgia,serif;margin-bottom:.4rem}
+footer{background:var(--snow);color:#4a5d7e;text-align:center;font-size:.9rem;padding:0 1.5rem 2rem}
+.flake{position:fixed;top:-12px;border-radius:50%;background:#fff;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(3rem,105vh)}}
+@media(prefers-reduced-motion:reduce){.flake{display:none}}
+
+body{background:#050a1c}
+.sky{min-height:100vh;background:linear-gradient(#030716 20%,#0b2447 70%,#1d4e6b);isolation:isolate;overflow:hidden}
+.sky>*:not(.aurora):not(.stars):not(.hills){position:relative;z-index:1}
+.stars,.aurora{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.stars{background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 130px 90px,#cfe8ff,transparent),radial-gradient(1px 1px at 80px 160px,#fff,transparent);background-size:190px 210px;animation:twinkle 5s ease-in-out infinite alternate}
+.aurora{width:100%;height:100%;filter:blur(3px);mix-blend-mode:screen}
+@keyframes twinkle{to{opacity:.35}}
+h1{background:linear-gradient(100deg,#fff,#a8ffe0 45%,#c3b5ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 24px #000a)}
+.btn{background:linear-gradient(100deg,#7dffcf,#8fd8ff,#c3b5ff);box-shadow:0 0 3rem #5fffd077;transition:transform .2s}
+.btn:not([aria-disabled=true]):hover{transform:translateY(-3px)}
+.land{background:linear-gradient(#eef6ff,#0b2447 1px,#050a1c);color:#eef6ff;padding-top:4rem}
+li{padding:1.6rem;border-radius:1.2rem;background:linear-gradient(145deg,#ffffff1a,#ffffff08);border:1px solid #ffffff2e;backdrop-filter:blur(10px)}
+footer{background:#050a1c;color:#8fa8cc;padding-top:1rem}
+@media(prefers-reduced-motion:reduce){.stars{animation:none}}
+.sky h1.brand{font-size:clamp(4.5rem,18vw,11rem);line-height:1.1;letter-spacing:-.02em;max-width:none;margin:3rem auto 0;padding-bottom:.1em}
+.sky .tag{font:700 clamp(1.4rem,3.5vw,2.1rem)/1.3 Fraunces,Georgia,serif;color:var(--snow);margin-bottom:1rem}
+
+body,.sky p{font-family:Sora,system-ui,sans-serif}
+.sky{padding-top:1rem}
+nav{display:flex;justify-content:space-between;align-items:center;max-width:62rem;margin:auto}
+nav a{color:var(--snow);text-decoration:none;font-size:.95rem}
+.logo{display:flex;gap:.55rem;align-items:center;font:800 1.5rem Sora,sans-serif;letter-spacing:-.06em}
+.logo svg{width:2rem;fill:#7dffcf}
+.sky h1{font:800 clamp(2.6rem,8vw,5.6rem)/1.08 Sora,sans-serif;letter-spacing:-.05em;max-width:none;margin:5rem auto 1.4rem;padding-bottom:.1em}
+li strong{font:600 1.15rem Sora,sans-serif}
+</style>
+</head>
+<body>
+<main>
+  <div class="sky">
+    <div class="stars" aria-hidden="true"></div>
+    <canvas class="aurora" width="480" height="300" aria-hidden="true"></canvas>
+    <nav><span class="logo"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M15 2 2 12l13 10zM30 2 17 12l13 10z"/></svg>rewind</span><a href="#features-wrap">Features</a></nav>
+    <h1>Missed record?<br>Rewind it.</h1>
+    <p>A free clipping tool for Windows. Turn on Replay, play your game, and press one key to save what just happened. Made with Rust for minimal CPU usage.</p>
+    <a class="btn" id="download" aria-disabled="true">Download coming soon</a>
+    <p id="note"></p>
+    <svg class="hills" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#1b3a5c" d="M0 150 220 40 390 135 620 20 850 140 1030 60 1200 130V220H0Z"/>
+      <path fill="#071529" d="m90 190 30-80 30 80zm50 0 24-60 24 60zm880 0 30-90 30 90zm-50 0 22-55 22 55z"/>
+      <path fill="#eef6ff" opacity=".96" d="M0 185Q300 140 620 188T1200 170V220H0Z"/>
+    </svg>
+  </div>
+  <div class="land" id="features-wrap"><ul id="features"></ul></div>
+</main>
+<footer>Windows may show a SmartScreen warning for new apps that are not code-signed.</footer>
+
+<script>
+// Edit only this block.
+const CONFIG = {
+  downloadUrl: "Rewind.exe", // file next to index.html in the repo
+  platform: "For Windows 10 and 11, 64-bit",
+  features: [
+    ["Made with Rust", "Built to keep CPU usage minimal while you play."],
+    ["Instant replay", "Miss the record button? Replay keeps the last moments ready to save."],
+    ["Edit in the app", "Trim, cut, mute, caption, merge your clips or turn them into GIFs."],
+    ["Share your way", "Send to Discord, or upload to Catbox, Litterbox or Pixeldrain."],
+    ["Sound your way", "Record game sound and mic, with an optional separate mic track."],
+    ["Your clips, your PC", "Clips are saved on your computer and you choose what to share."]
+  ]
+};
+
+const $ = id => document.getElementById(id);
+if (CONFIG.downloadUrl) {
+  const btn = $("download");
+  btn.href = CONFIG.downloadUrl;
+  btn.download = "Rewind.exe";
+  btn.removeAttribute("aria-disabled");
+  btn.textContent = "Download Rewind";
+  $("note").textContent = CONFIG.platform;
+}
+
+for (const [title, text] of CONFIG.features) {
+  const li = document.createElement("li");
+  const strong = document.createElement("strong");
+  strong.textContent = title;
+  li.append(strong, text);
+  $("features").append(li);
+}
+
+for (let i = 0; i < 45; i++) {
+  const flake = document.createElement("span");
+  const size = 2 + Math.random() * 5;
+  const time = 8 + Math.random() * 12;
+  flake.className = "flake";
+  flake.setAttribute("aria-hidden", "true");
+  flake.style.cssText = `left:${Math.random() * 100}vw;width:${size}px;height:${size}px;opacity:${.3 + Math.random() * .6};animation-duration:${time}s;animation-delay:-${Math.random() * time}s`;
+  document.body.append(flake);
+}
+
+const canvas = document.querySelector("canvas.aurora");
+const ctx = canvas.getContext("2d");
+
+function makeRay(low, high) {
+  const ray = document.createElement("canvas");
+  ray.width = 1; ray.height = 128;
+  const g = ray.getContext("2d");
+  const fade = g.createLinearGradient(0, 0, 0, 128);
+  fade.addColorStop(0, `rgba(${high},0)`);
+  fade.addColorStop(.55, `rgba(${high},.35)`);
+  fade.addColorStop(.88, `rgba(${low},.95)`);
+  fade.addColorStop(1, `rgba(${low},0)`);
+  g.fillStyle = fade;
+  g.fillRect(0, 0, 1, 128);
+  return ray;
+}
+
+const curtains = [
+  { ray: makeRay("80,255,170", "150,80,255"), base: 150, size: 140, speed: .25, seed: 0 },
+  { ray: makeRay("60,230,255", "90,90,255"), base: 120, size: 100, speed: .18, seed: 2.4 },
+  { ray: makeRay("120,255,140", "255,80,190"), base: 190, size: 90, speed: .32, seed: 4.7 }
+];
+
+function drawAurora(t) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.globalCompositeOperation = "lighter";
+  for (const c of curtains) {
+    const p = t * c.speed + c.seed;
+    for (let x = 0; x < canvas.width; x += 2) {
+      const bottom = c.base + 35 * Math.sin(x * .013 + p) + 18 * Math.sin(x * .031 - p * 1.7);
+      const height = c.size * (.7 + .3 * Math.sin(x * .07 + p * 2));
+      const glow = .5 + .3 * Math.sin(x * .021 - p * 1.3) + .2 * Math.sin(x * .17 + p * 3);
+      ctx.globalAlpha = Math.max(0, glow) * .65;
+      ctx.drawImage(c.ray, x, bottom - height, 2, height);
+    }
+  }
+}
+
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  drawAurora(3);
+} else {
+  let last = 0;
+  requestAnimationFrame(function frame(now) {
+    if (now - last > 33) { drawAurora(now / 1000); last = now; }
+    requestAnimationFrame(frame);
+  });
+}
+</script>
+</body>
+</html>
